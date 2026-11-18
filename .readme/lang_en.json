@@ -120,12 +120,43 @@
   "text_link_mediainfo_official": "MediaInfo official website",
   "text_link_mediainfolib_official": "MediaInfoLib project",
   "text_link_mediainfo_android": "MediaInfoLib Android wrapper",
-  "p_instruction_docs": "For more usage details and field references, see the [AutoJs6 MediaInfo documentation]({{ docs_mediainfo_url }}) and the [project homepage]({{ repo_url }}).",
   "p_query_options": "MediaInfo queries support zero-based streamNumber, countGet stream counts, and infoKind for units, descriptions and readable names; Rhino and Node preserve default first-stream TEXT queries and negotiate extended plugin capabilities",
   "h3_demo": "Demonstration",
   "p_demo_intro": "Actual AutoJs6 screens in light and dark themes. The Rhino example queries two PCM audio tracks at 8 kHz and 16 kHz; the MediaInfo button opens the full report with the original source path.",
   "th_demo_script": "Rhino script output",
   "th_demo_dialog": "Media file information",
   "th_demo_details": "MediaInfo details",
-  "p_demo_reproduce": "Run the [demo script]({{ repo_url }}/blob/master/demo/mediainfo.js) with the [two-track fixture]({{ repo_url }}/blob/master/app/src/androidTest/assets/mediainfo-two-audio.mka), or change its path to your own media file. The fixture is generated silence. Source-path display and extended queries require the coordinated host and plugin updates."
+  "p_demo_reproduce": "Run the [demo script]({{ repo_url }}/blob/master/demo/mediainfo.js) with the [two-track fixture]({{ repo_url }}/blob/master/app/src/androidTest/assets/mediainfo-two-audio.mka), or change its path to your own media file. The fixture is generated silence. Source-path display and extended queries require the coordinated host and plugin updates.",
+  "instruction_p_what": "The MediaInfo plugin reads technical information from video, audio and image files for AutoJs6, such as the container format, codecs, duration, resolution, bit rate and channels. Scripts get it through the `mediainfo` module, and the plugin also provides the full report in the media info dialog of the AutoJs6 file manager. The parsing comes from the open-source library MediaInfoLib.",
+  "instruction_h3_start": "Getting started",
+  "instruction_start_steps": [
+    "Make sure this plugin is enabled in the AutoJs6 Plugin Center.",
+    "Tap a video or audio file in the AutoJs6 file manager, then tap \"MediaInfo\" in the dialog to see the full report.",
+    "Call `mediainfo(\"file path\")` in a script to read the same information. Examples follow below."
+  ],
+  "instruction_h3_script": "Using it in scripts",
+  "instruction_p_script": "In Rhino scripts, `mediainfo(path)` returns the parsed object synchronously. Stream kinds (`general`, `video`, `audio` and so on) work as properties that read the parsed fields and as functions that query native MediaInfo parameters:",
+  "instruction_p_script_node": "In Node.js scripts, load it with `require(\"mediainfo\")`; all methods return a Promise:",
+  "instruction_script_notes": [
+    "`mediainfo.get(path, streamKind, parameter)` returns the raw text of one parameter; `streamKind` can be `general`, `video`, `audio`, `text` and others. A missing stream or parameter returns an empty string.",
+    "Pass a file path, not a content URI; relative paths are resolved against the working directory of the script. The file must be in a location AutoJs6 is allowed to read.",
+    "In Bun, use `host.mediainfo` after turning on `mediainfo.control` in the settings page of the Bun Runtime plugin."
+  ],
+  "instruction_h3_requirements": "Requirements",
+  "instruction_requirements": [
+    "Android {{ min_android_version }} or later, AutoJs6 6.8.0 or later.",
+    "AutoJs6 opens the files that are read, so AutoJs6 needs the storage permission; the plugin itself needs no extra permissions."
+  ],
+  "instruction_h3_faq": "FAQ",
+  "instruction_faq": [
+    {
+      "q": "Why the \"MediaInfo\" button in the media info dialog is unavailable",
+      "a": "When this plugin is not enabled or cannot parse the file, the button is unavailable and the dialog shows only basic information. Enable this plugin in the Plugin Center and open the dialog again."
+    },
+    {
+      "q": "Why calls to `mediainfo` throw an exception",
+      "a": "A call throws when AutoJs6 cannot find a usable MediaInfo plugin, usually because this plugin is turned off in the Plugin Center or its version is not compatible with AutoJs6. A call also throws when the file does not exist."
+    }
+  ],
+  "instruction_p_more": "See [AutoJs6 documentation > MediaInfo]({{ docs_mediainfo_url }}) for all methods and fields, and the [project homepage]({{ repo_url }}) for other information."
 }

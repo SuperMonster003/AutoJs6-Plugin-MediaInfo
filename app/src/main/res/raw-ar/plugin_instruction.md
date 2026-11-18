@@ -1,53 +1,53 @@
-يضيف مكون MediaInfo الإضافي (MediaInfo Plugin) إلى AutoJs6 قدرة قراءة معلومات ملفات الوسائط. بعد التثبيت, يكفي سطر واحد من البرنامج النصي للحصول على مئات المعلمات التقنية لملفات الفيديو والصوت والصور, مثل تنسيق الحاوية والترميز والمدة والدقة ومعدل البت والقنوات; كما يعرض مربع حوار معلومات الوسائط في قائمة ملفات AutoJs6 التقرير الكامل الذي يوفره هذا المكون. تأتي قدرة التحليل من MediaInfoLib, وهي نفس المكتبة مفتوحة المصدر التي يقوم عليها تطبيق MediaInfo المكتبي.
+يقرأ مكون MediaInfo الإضافي لـ AutoJs6 المعلومات التقنية لملفات الفيديو والصوت والصور, مثل تنسيق الحاوية والترميز والمدة والدقة ومعدل البت والقنوات. تحصل السكربتات على هذه المعلومات عبر الوحدة `mediainfo`, ويوفر المكون أيضا التقرير الكامل في مربع حوار معلومات الوسائط في مدير ملفات AutoJs6. وتأتي قدرة التحليل من المكتبة مفتوحة المصدر MediaInfoLib.
 
-### الاستخدام
+### البدء
 
-1. نزل حزمة APK المطابقة للجهاز من صفحة [Releases](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo/releases) وثبتها على الجهاز الذي يشغل AutoJs6; وعند الشك, اختر حزمة `universal` أو راجع `اختيار حزمة APK` أدناه.
-2. افتح مركز المكونات الإضافية في AutoJs6 وتأكد من أن مكون `MediaInfo` معروف ومفعل.
-3. استدع الوحدة `mediainfo` في البرامج النصية كما هو موضح في `واجهة برمجة النصوص` أدناه, أو افتح مربع حوار معلومات الوسائط لأي ملف وسائط في قائمة ملفات AutoJs6 لعرض التقرير الكامل مباشرة.
+1. تأكد من تفعيل هذا المكون في مركز الإضافات في AutoJs6.
+2. انقر على ملف فيديو أو صوت في مدير ملفات AutoJs6, ثم انقر على "MediaInfo" في مربع الحوار لعرض التقرير الكامل.
+3. استدع `mediainfo("مسار الملف")` في سكربت لقراءة المعلومات نفسها. توجد أمثلة أدناه.
 
-إذا لم يظهر المكون في مركز المكونات الإضافية, فقم أولا بترقية AutoJs6 إلى إصدار حديث (البنية الداخلية 3923 أو أعلى). يدعم المكون نفسه الأجهزة العاملة بنظام Android 7.0 (واجهة API 24) وما فوق.
+### الاستخدام في السكربتات
 
-### واجهة برمجة النصوص
+في سكربتات Rhino تعيد `mediainfo(path)` الكائن المحلل بشكل متزامن. وتعمل أنواع التدفقات (`general` و `video` و `audio` وغيرها) خصائص لقراءة الحقول المحللة ودوال للاستعلام عن معلمات MediaInfo الأصلية:
 
-في بيئة Node (البرامج النصية التي تبدأ بالتوجيه `"nodejs"`), احصل على الوحدة عبر `require("mediainfo")`; وتعيد كل الطرق Promise:
+```js
+let info = mediainfo("./sample.mp4");
+console.log(info.general.format);
+console.log(info.video.width);
+console.log(info.audio("BitRate"));
+console.log(mediainfo.get("./sample.mp4", "audio", "SamplingRate"));
+```
 
-```javascript
+في سكربتات Node.js حمّل الوحدة عبر `require("mediainfo")`, وكل الدوال تعيد Promise:
+
+```js
 "nodejs";
-
 const mediainfo = require("mediainfo");
 
 (async () => {
   const snapshot = await mediainfo.read("sample.mp4");
   console.log(snapshot.sections.general[0].format);
-
-  const duration = await mediainfo.get("sample.mp4", "general", "Duration");
-  console.log(duration);
+  console.log(await mediainfo.get("sample.mp4", "general", "Duration"));
 })();
 ```
 
-تعيد `read(path, options?)` لقطة منظمة (انظر أدناه), وتعيد `get(path, streamKind, parameter, options?)` النص الأصلي للمعامل. تُحل المسارات النسبية من مجلد العمل; وتُقبل المسارات المطلقة والمجلدات الأعلى إذا سمح Android للمضيف بقراءتها. مرر مسار ملف وليس content URI.
+- تعيد `mediainfo.get(path, streamKind, parameter)` النص الخام لمعلمة واحدة, ويمكن أن يكون `streamKind` هو `general` أو `video` أو `audio` أو `text` وغيرها; ويعاد نص فارغ للتدفق أو المعلمة غير الموجودة.
+- مرر مسار ملف لا عنوان content URI, وتحل المسارات النسبية انطلاقا من دليل عمل السكربت; ويجب أن يكون الملف في موضع يسمح لـ AutoJs6 بقراءته.
+- في Bun استخدم `host.mediainfo` بعد تفعيل `mediainfo.control` في صفحة إعدادات مكون Bun Runtime.
 
-في بيئة Rhino (محرك البرمجة النصية الافتراضي في AutoJs6), تكون `mediainfo` وحدة عامة; و `mediainfo(path)` و `mediainfo.read(path)` متكافئان ويعيدان كائنا محللا بشكل متزامن:
+### المتطلبات
 
-```javascript
-const mi = mediainfo("/sdcard/Download/sample.mp4");
+- Android 7.0 أو أحدث, و AutoJs6 6.8.0 أو أحدث.
+- يفتح AutoJs6 الملفات المقروءة, لذا يحتاج AutoJs6 إلى إذن التخزين, ولا يحتاج المكون نفسه إلى أذونات إضافية.
 
-console.log(mi.general.format);
-console.log(mi.video.width);
-console.log(mi.audio("BitRate"));
-```
+### الأسئلة الشائعة
 
-في الكائن المعاد, يحمل `path` و `inform` المسار المحلول والتقرير النصي الكامل; ويعمل كل نوع تدفق (مثل `general` و `video` و `audio`) كخاصية تعرض الحقول المحللة (مثل `mi.video.width`, وأسماء الحقول بنمط camelCase) وكدالة للاستعلام الحي عن المعلمات الخام (مثل `mi.audio("BitRate")`). يمكن لبرامج Rhino النصية الوصول إلى أي مسار يحق للمضيف قراءته.
+**سبب عدم توفر الزر "MediaInfo" في مربع حوار معلومات الوسائط**
 
-### أنواع التدفقات
+عندما يكون هذا المكون غير مفعل أو يتعذر عليه تحليل الملف يصبح الزر غير متاح, ولا يعرض مربع الحوار إلا المعلومات الأساسية. فعّل هذا المكون في مركز الإضافات ثم افتح مربع الحوار من جديد.
 
-تدعم معلمة `streamKind` في `get()` أنواع التدفقات التالية:
+**سبب رمي استثناء عند استدعاء `mediainfo`**
 
-```text
-general, video, audio, text, other, image, menu
-```
+يرمي الاستدعاء استثناء عندما لا يجد AutoJs6 مكون MediaInfo صالحا للاستخدام, وغالبا يكون هذا المكون معطلا في مركز الإضافات أو يكون إصداره غير متوافق مع AutoJs6. ويرمي استثناء أيضا عندما لا يكون الملف موجودا.
 
-معلمة `streamKind` غير حساسة لحالة الأحرف وترتبط بأنواع تدفقات MediaInfo الأصلية; والاستعلام عن تدفق غير موجود أو معلمة بلا قيمة يعيد سلسلة فارغة.
-
-لمزيد من تفاصيل الاستخدام ومرجع الحقول, راجع [وثائق AutoJs6 MediaInfo](https://docs.autojs6.com/#/mediainfo) و [صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo).
+راجع [وثائق AutoJs6 > MediaInfo](https://docs.autojs6.com/#/mediainfo) لجميع الدوال والحقول, و [صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo) لمعلومات أخرى.

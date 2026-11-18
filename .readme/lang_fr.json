@@ -120,12 +120,43 @@
   "text_link_mediainfo_official": "Site officiel MediaInfo",
   "text_link_mediainfolib_official": "Projet MediaInfoLib",
   "text_link_mediainfo_android": "Enveloppe MediaInfoLib Android",
-  "p_instruction_docs": "Pour plus de détails d'utilisation et la référence des champs, consultez la [documentation AutoJs6 MediaInfo]({{ docs_mediainfo_url }}) et la [page du projet]({{ repo_url }}).",
   "p_query_options": "Les requêtes MediaInfo prennent en charge streamNumber à partir de 0, countGet et infoKind pour les unités, descriptions et noms lisibles; Rhino et Node conservent TEXT sur le premier flux par défaut et négocient les capacités du plugin",
   "h3_demo": "Démonstration",
   "p_demo_intro": "Écrans réels d’AutoJs6 en thèmes clair et sombre. L’exemple Rhino lit deux pistes PCM à 8 kHz et 16 kHz; le bouton MediaInfo ouvre le rapport complet avec le chemin source d’origine.",
   "th_demo_script": "Sortie du script Rhino",
   "th_demo_dialog": "Informations du fichier multimédia",
   "th_demo_details": "Détails MediaInfo",
-  "p_demo_reproduce": "Exécutez le [script de démonstration]({{ repo_url }}/blob/master/demo/mediainfo.js) avec le [fichier à deux pistes]({{ repo_url }}/blob/master/app/src/androidTest/assets/mediainfo-two-audio.mka), ou indiquez votre propre fichier. L’échantillon contient du silence synthétique. L’affichage du chemin source et les requêtes étendues nécessitent les mises à jour coordonnées de l’hôte et des plugins."
+  "p_demo_reproduce": "Exécutez le [script de démonstration]({{ repo_url }}/blob/master/demo/mediainfo.js) avec le [fichier à deux pistes]({{ repo_url }}/blob/master/app/src/androidTest/assets/mediainfo-two-audio.mka), ou indiquez votre propre fichier. L’échantillon contient du silence synthétique. L’affichage du chemin source et les requêtes étendues nécessitent les mises à jour coordonnées de l’hôte et des plugins.",
+  "instruction_p_what": "Le plugin MediaInfo lit pour AutoJs6 les informations techniques des fichiers vidéo, audio et image, comme le format du conteneur, les codecs, la durée, la résolution, le débit et les canaux. Les scripts les obtiennent via le module `mediainfo`, et le plugin fournit aussi le rapport complet dans la boîte de dialogue d'informations multimédias du gestionnaire de fichiers d'AutoJs6. L'analyse repose sur la bibliothèque libre MediaInfoLib.",
+  "instruction_h3_start": "Prise en main",
+  "instruction_start_steps": [
+    "Vérifiez que ce plugin est activé dans le Centre des plugins d'AutoJs6.",
+    "Touchez un fichier vidéo ou audio dans le gestionnaire de fichiers d'AutoJs6, puis touchez \"MediaInfo\" dans la boîte de dialogue pour afficher le rapport complet.",
+    "Appelez `mediainfo(\"chemin du fichier\")` dans un script pour lire les mêmes informations. Des exemples suivent."
+  ],
+  "instruction_h3_script": "Utilisation dans les scripts",
+  "instruction_p_script": "Dans les scripts Rhino, `mediainfo(path)` renvoie de façon synchrone l'objet analysé. Les types de flux (`general`, `video`, `audio`, etc.) servent à la fois de propriétés pour lire les champs analysés et de fonctions pour interroger les paramètres natifs de MediaInfo:",
+  "instruction_p_script_node": "Dans les scripts Node.js, chargez le module avec `require(\"mediainfo\")`; toutes les méthodes renvoient une Promise:",
+  "instruction_script_notes": [
+    "`mediainfo.get(path, streamKind, parameter)` renvoie le texte brut d'un paramètre; `streamKind` peut valoir `general`, `video`, `audio`, `text`, etc. Un flux ou un paramètre absent renvoie une chaîne vide.",
+    "Passez un chemin de fichier et non une URI content; les chemins relatifs sont résolus par rapport au répertoire de travail du script. Le fichier doit se trouver à un emplacement qu'AutoJs6 peut lire.",
+    "Dans Bun, utilisez `host.mediainfo` après avoir activé `mediainfo.control` dans la page de paramètres du plugin Bun Runtime."
+  ],
+  "instruction_h3_requirements": "Prérequis",
+  "instruction_requirements": [
+    "Android {{ min_android_version }} ou version ultérieure, AutoJs6 6.8.0 ou version ultérieure.",
+    "AutoJs6 ouvre les fichiers lus, il a donc besoin de l'autorisation de stockage; le plugin lui-même ne nécessite aucune autorisation supplémentaire."
+  ],
+  "instruction_h3_faq": "Questions fréquentes",
+  "instruction_faq": [
+    {
+      "q": "Raisons pour lesquelles le bouton \"MediaInfo\" de la boîte de dialogue est indisponible",
+      "a": "Lorsque ce plugin n'est pas activé ou ne peut pas analyser le fichier, le bouton est indisponible et la boîte de dialogue n'affiche que les informations de base. Activez ce plugin dans le Centre des plugins, puis rouvrez la boîte de dialogue."
+    },
+    {
+      "q": "Raisons pour lesquelles un appel à `mediainfo` lève une exception",
+      "a": "Un appel lève une exception lorsque AutoJs6 ne trouve aucun plugin MediaInfo utilisable, le plus souvent parce que ce plugin est désactivé dans le Centre des plugins ou que sa version n'est pas compatible avec AutoJs6. Un fichier inexistant lève aussi une exception."
+    }
+  ],
+  "instruction_p_more": "Toutes les méthodes et tous les champs sont décrits dans [Documentation AutoJs6 > MediaInfo]({{ docs_mediainfo_url }}); les autres informations se trouvent sur la [page du projet]({{ repo_url }})."
 }

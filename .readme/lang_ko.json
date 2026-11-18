@@ -120,12 +120,43 @@
   "text_link_mediainfo_official": "MediaInfo 공식 웹사이트",
   "text_link_mediainfolib_official": "MediaInfoLib 프로젝트",
   "text_link_mediainfo_android": "MediaInfoLib Android 래퍼",
-  "p_instruction_docs": "더 자세한 사용법과 필드 설명은 [AutoJs6 MediaInfo 문서]({{ docs_mediainfo_url }}) 와 [프로젝트 홈페이지]({{ repo_url }}) 를 참고하세요.",
   "p_query_options": "MediaInfo 쿼리는 0부터 시작하는 streamNumber, countGet 스트림 수, 단위와 설명 및 표시 이름을 위한 infoKind를 지원; Rhino와 Node는 첫 스트림의 TEXT 기본 쿼리를 유지하고 플러그인 확장 기능을 확인",
   "h3_demo": "실행 예시",
   "p_demo_intro": "AutoJs6의 밝은 테마와 어두운 테마 화면입니다. Rhino 예시는 8 kHz와 16 kHz PCM 오디오 트랙을 조회합니다. MediaInfo 버튼으로 여는 전체 보고서에는 원본 파일 경로가 표시됩니다.",
   "th_demo_script": "Rhino 스크립트 출력",
   "th_demo_dialog": "미디어 파일 정보",
   "th_demo_details": "MediaInfo 상세 정보",
-  "p_demo_reproduce": "[두 트랙 샘플]({{ repo_url }}/blob/master/app/src/androidTest/assets/mediainfo-two-audio.mka) 로 [데모 스크립트]({{ repo_url }}/blob/master/demo/mediainfo.js) 를 실행하거나 경로를 자신의 미디어 파일로 바꾸세요. 샘플은 합성 무음입니다. 원본 경로 표시와 확장 조회에는 호스트와 플러그인의 해당 업데이트가 필요합니다."
+  "p_demo_reproduce": "[두 트랙 샘플]({{ repo_url }}/blob/master/app/src/androidTest/assets/mediainfo-two-audio.mka) 로 [데모 스크립트]({{ repo_url }}/blob/master/demo/mediainfo.js) 를 실행하거나 경로를 자신의 미디어 파일로 바꾸세요. 샘플은 합성 무음입니다. 원본 경로 표시와 확장 조회에는 호스트와 플러그인의 해당 업데이트가 필요합니다.",
+  "instruction_p_what": "MediaInfo 플러그인은 AutoJs6 를 위해 동영상, 오디오, 이미지 파일의 기술 정보 (컨테이너 형식, 코덱, 재생 시간, 해상도, 비트레이트, 채널 등) 를 읽습니다. 스크립트는 `mediainfo` 모듈로 이 정보를 얻을 수 있으며, AutoJs6 파일 관리자의 미디어 정보 대화 상자에서도 이 플러그인이 전체 보고서를 제공합니다. 분석 기능은 오픈 소스 라이브러리 MediaInfoLib 에서 나옵니다.",
+  "instruction_h3_start": "시작하기",
+  "instruction_start_steps": [
+    "AutoJs6 플러그인 센터에서 이 플러그인이 활성화되어 있는지 확인합니다.",
+    "AutoJs6 파일 관리자에서 동영상 또는 오디오 파일을 탭한 뒤, 대화 상자에서 \"MediaInfo\" 를 탭하면 전체 보고서를 볼 수 있습니다.",
+    "스크립트에서 `mediainfo(\"파일 경로\")` 를 호출하면 같은 정보를 읽을 수 있습니다. 예제는 아래를 참고하세요."
+  ],
+  "instruction_h3_script": "스크립트에서 사용하기",
+  "instruction_p_script": "Rhino 스크립트에서 `mediainfo(path)` 는 분석된 객체를 동기적으로 반환합니다. 스트림 종류 (`general`, `video`, `audio` 등) 는 분석된 필드를 읽는 속성으로도, MediaInfo 의 네이티브 매개변수를 조회하는 함수로도 쓸 수 있습니다:",
+  "instruction_p_script_node": "Node.js 스크립트에서는 `require(\"mediainfo\")` 로 불러오며, 모든 메서드가 Promise 를 반환합니다:",
+  "instruction_script_notes": [
+    "`mediainfo.get(path, streamKind, parameter)` 는 매개변수 하나의 원본 텍스트를 반환합니다. `streamKind` 에는 `general`, `video`, `audio`, `text` 등을 지정할 수 있으며, 없는 스트림이나 매개변수는 빈 문자열을 반환합니다.",
+    "content URI 가 아닌 파일 경로를 전달하세요. 상대 경로는 스크립트의 작업 디렉터리를 기준으로 해석되며, 파일은 AutoJs6 가 읽을 수 있는 위치에 있어야 합니다.",
+    "Bun 에서는 Bun Runtime 플러그인의 설정 페이지에서 `mediainfo.control` 을 켠 뒤 `host.mediainfo` 를 사용합니다."
+  ],
+  "instruction_h3_requirements": "요구 사항",
+  "instruction_requirements": [
+    "Android {{ min_android_version }} 이상, AutoJs6 6.8.0 이상.",
+    "읽는 파일은 AutoJs6 가 열기 때문에 AutoJs6 에 저장소 권한이 필요합니다. 플러그인 자체에는 추가 권한이 필요하지 않습니다."
+  ],
+  "instruction_h3_faq": "자주 묻는 질문",
+  "instruction_faq": [
+    {
+      "q": "미디어 정보 대화 상자의 \"MediaInfo\" 버튼을 사용할 수 없는 이유",
+      "a": "이 플러그인이 활성화되지 않았거나 파일을 분석할 수 없으면 버튼을 사용할 수 없고 대화 상자에는 기본 정보만 표시됩니다. 플러그인 센터에서 이 플러그인을 활성화한 뒤 대화 상자를 다시 여세요."
+    },
+    {
+      "q": "`mediainfo` 호출 시 예외가 발생하는 이유",
+      "a": "AutoJs6 가 사용할 수 있는 MediaInfo 플러그인을 찾지 못하면 호출 시 예외가 발생합니다. 대개 이 플러그인이 플러그인 센터에서 꺼져 있거나 버전이 AutoJs6 와 호환되지 않는 경우입니다. 파일이 없을 때도 예외가 발생합니다."
+    }
+  ],
+  "instruction_p_more": "모든 메서드와 필드는 [AutoJs6 문서 > 미디어 정보]({{ docs_mediainfo_url }}) 를, 기타 정보는 [프로젝트 홈페이지]({{ repo_url }}) 를 참고하세요."
 }

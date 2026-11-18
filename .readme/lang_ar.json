@@ -120,12 +120,43 @@
   "text_link_mediainfo_official": "موقع MediaInfo الرسمي",
   "text_link_mediainfolib_official": "مشروع MediaInfoLib",
   "text_link_mediainfo_android": "غلاف MediaInfoLib Android",
-  "p_instruction_docs": "لمزيد من تفاصيل الاستخدام ومرجع الحقول, راجع [وثائق AutoJs6 MediaInfo]({{ docs_mediainfo_url }}) و [صفحة المشروع]({{ repo_url }}).",
   "p_query_options": "تدعم استعلامات MediaInfo فهرس streamNumber من الصفر وعدد المسارات عبر countGet وinfoKind للوحدات والأوصاف والأسماء المقروءة; يحافظ Rhino وNode على TEXT للمسار الأول افتراضيا مع التحقق من قدرات الإضافة",
   "h3_demo": "عرض توضيحي",
   "p_demo_intro": "شاشات AutoJs6 فعلية بالمظهرين الفاتح والداكن. يقرأ مثال Rhino مسارين صوتيين PCM بترددي 8 kHz و16 kHz; ويفتح زر MediaInfo التقرير الكامل مع مسار الملف الأصلي.",
   "th_demo_script": "مخرجات سكربت Rhino",
   "th_demo_dialog": "معلومات ملف الوسائط",
   "th_demo_details": "تفاصيل MediaInfo",
-  "p_demo_reproduce": "شغّل [سكربت العرض]({{ repo_url }}/blob/master/demo/mediainfo.js) باستخدام [العينة ذات المسارين]({{ repo_url }}/blob/master/app/src/androidTest/assets/mediainfo-two-audio.mka), أو غيّر المسار إلى ملفك. تحتوي العينة على صمت مولّد. يتطلب عرض المسار الأصلي والاستعلامات الموسعة تحديثات متوافقة للمضيف والملحقات."
+  "p_demo_reproduce": "شغّل [سكربت العرض]({{ repo_url }}/blob/master/demo/mediainfo.js) باستخدام [العينة ذات المسارين]({{ repo_url }}/blob/master/app/src/androidTest/assets/mediainfo-two-audio.mka), أو غيّر المسار إلى ملفك. تحتوي العينة على صمت مولّد. يتطلب عرض المسار الأصلي والاستعلامات الموسعة تحديثات متوافقة للمضيف والملحقات.",
+  "instruction_p_what": "يقرأ مكون MediaInfo الإضافي لـ AutoJs6 المعلومات التقنية لملفات الفيديو والصوت والصور, مثل تنسيق الحاوية والترميز والمدة والدقة ومعدل البت والقنوات. تحصل السكربتات على هذه المعلومات عبر الوحدة `mediainfo`, ويوفر المكون أيضا التقرير الكامل في مربع حوار معلومات الوسائط في مدير ملفات AutoJs6. وتأتي قدرة التحليل من المكتبة مفتوحة المصدر MediaInfoLib.",
+  "instruction_h3_start": "البدء",
+  "instruction_start_steps": [
+    "تأكد من تفعيل هذا المكون في مركز الإضافات في AutoJs6.",
+    "انقر على ملف فيديو أو صوت في مدير ملفات AutoJs6, ثم انقر على \"MediaInfo\" في مربع الحوار لعرض التقرير الكامل.",
+    "استدع `mediainfo(\"مسار الملف\")` في سكربت لقراءة المعلومات نفسها. توجد أمثلة أدناه."
+  ],
+  "instruction_h3_script": "الاستخدام في السكربتات",
+  "instruction_p_script": "في سكربتات Rhino تعيد `mediainfo(path)` الكائن المحلل بشكل متزامن. وتعمل أنواع التدفقات (`general` و `video` و `audio` وغيرها) خصائص لقراءة الحقول المحللة ودوال للاستعلام عن معلمات MediaInfo الأصلية:",
+  "instruction_p_script_node": "في سكربتات Node.js حمّل الوحدة عبر `require(\"mediainfo\")`, وكل الدوال تعيد Promise:",
+  "instruction_script_notes": [
+    "تعيد `mediainfo.get(path, streamKind, parameter)` النص الخام لمعلمة واحدة, ويمكن أن يكون `streamKind` هو `general` أو `video` أو `audio` أو `text` وغيرها; ويعاد نص فارغ للتدفق أو المعلمة غير الموجودة.",
+    "مرر مسار ملف لا عنوان content URI, وتحل المسارات النسبية انطلاقا من دليل عمل السكربت; ويجب أن يكون الملف في موضع يسمح لـ AutoJs6 بقراءته.",
+    "في Bun استخدم `host.mediainfo` بعد تفعيل `mediainfo.control` في صفحة إعدادات مكون Bun Runtime."
+  ],
+  "instruction_h3_requirements": "المتطلبات",
+  "instruction_requirements": [
+    "Android {{ min_android_version }} أو أحدث, و AutoJs6 6.8.0 أو أحدث.",
+    "يفتح AutoJs6 الملفات المقروءة, لذا يحتاج AutoJs6 إلى إذن التخزين, ولا يحتاج المكون نفسه إلى أذونات إضافية."
+  ],
+  "instruction_h3_faq": "الأسئلة الشائعة",
+  "instruction_faq": [
+    {
+      "q": "سبب عدم توفر الزر \"MediaInfo\" في مربع حوار معلومات الوسائط",
+      "a": "عندما يكون هذا المكون غير مفعل أو يتعذر عليه تحليل الملف يصبح الزر غير متاح, ولا يعرض مربع الحوار إلا المعلومات الأساسية. فعّل هذا المكون في مركز الإضافات ثم افتح مربع الحوار من جديد."
+    },
+    {
+      "q": "سبب رمي استثناء عند استدعاء `mediainfo`",
+      "a": "يرمي الاستدعاء استثناء عندما لا يجد AutoJs6 مكون MediaInfo صالحا للاستخدام, وغالبا يكون هذا المكون معطلا في مركز الإضافات أو يكون إصداره غير متوافق مع AutoJs6. ويرمي استثناء أيضا عندما لا يكون الملف موجودا."
+    }
+  ],
+  "instruction_p_more": "راجع [وثائق AutoJs6 > MediaInfo]({{ docs_mediainfo_url }}) لجميع الدوال والحقول, و [صفحة المشروع]({{ repo_url }}) لمعلومات أخرى."
 }

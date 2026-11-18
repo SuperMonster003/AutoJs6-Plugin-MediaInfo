@@ -120,12 +120,43 @@
   "text_link_mediainfo_official": "MediaInfo 官方网站",
   "text_link_mediainfolib_official": "MediaInfoLib 项目",
   "text_link_mediainfo_android": "MediaInfoLib Android 封装",
-  "p_instruction_docs": "更多用法与字段说明可参阅 [AutoJs6 MediaInfo 文档]({{ docs_mediainfo_url }}) 与 [项目主页]({{ repo_url }}).",
   "p_query_options": "MediaInfo 查询支持从 0 开始的 streamNumber, countGet 流计数以及用于单位, 说明和可读名称的 infoKind; Rhino 和 Node 保持默认第 1 条流的 TEXT 查询, 并协商插件扩展能力",
   "h3_demo": "运行演示",
   "p_demo_intro": "AutoJs6 深浅色界面. Rhino 示例读取 8 kHz 与 16 kHz 两条 PCM 音轨; 点击 MediaInfo 按钮后, 完整报告显示媒体文件的原始路径.",
   "th_demo_script": "Rhino 脚本输出",
   "th_demo_dialog": "媒体文件详细信息",
   "th_demo_details": "MediaInfo 详情",
-  "p_demo_reproduce": "可使用 [双音轨样本]({{ repo_url }}/blob/master/app/src/androidTest/assets/mediainfo-two-audio.mka) 运行 [演示脚本]({{ repo_url }}/blob/master/demo/mediainfo.js), 或将脚本路径改为自己的媒体文件. 样本为合成静音. 原始路径显示与扩展查询需同时更新配套宿主及插件."
+  "p_demo_reproduce": "可使用 [双音轨样本]({{ repo_url }}/blob/master/app/src/androidTest/assets/mediainfo-two-audio.mka) 运行 [演示脚本]({{ repo_url }}/blob/master/demo/mediainfo.js), 或将脚本路径改为自己的媒体文件. 样本为合成静音. 原始路径显示与扩展查询需同时更新配套宿主及插件.",
+  "instruction_p_what": "MediaInfo 插件为 AutoJs6 读取视频, 音频与图片文件的技术信息, 例如容器格式, 编码, 时长, 分辨率, 码率与声道. 脚本通过 `mediainfo` 模块获取这些信息, AutoJs6 文件管理器中的媒体信息对话框也由本插件提供完整报告. 解析能力来自开源库 MediaInfoLib.",
+  "instruction_h3_start": "开始使用",
+  "instruction_start_steps": [
+    "确认 AutoJs6 插件中心里本插件已启用.",
+    "在 AutoJs6 的文件管理器中点按一个视频或音频文件, 在弹出的对话框中点按 \"MediaInfo\", 即可查看完整报告.",
+    "在脚本中调用 `mediainfo(\"文件路径\")` 读取同样的信息, 示例见下文."
+  ],
+  "instruction_h3_script": "在脚本中使用",
+  "instruction_p_script": "Rhino 脚本中, `mediainfo(path)` 同步返回解析后的对象. 流类型 (`general`, `video`, `audio` 等) 可以作为属性读取已解析的字段, 也可以作为函数查询 MediaInfo 的原生参数:",
+  "instruction_p_script_node": "Node.js 脚本中通过 `require(\"mediainfo\")` 加载, 方法均返回 Promise:",
+  "instruction_script_notes": [
+    "`mediainfo.get(path, streamKind, parameter)` 返回单个参数的原始文本, `streamKind` 可为 `general`, `video`, `audio`, `text` 等; 不存在的流或参数返回空字符串.",
+    "传入文件路径而不是 content URI, 相对路径按脚本的工作目录解析; 文件需位于 AutoJs6 有权读取的位置.",
+    "Bun 中通过 `host.mediainfo` 使用, 需先在 Bun Runtime 插件的设置页开启 `mediainfo.control`."
+  ],
+  "instruction_h3_requirements": "运行要求",
+  "instruction_requirements": [
+    "Android {{ min_android_version }} 或更高版本, AutoJs6 6.8.0 或更高版本.",
+    "读取的文件由 AutoJs6 打开, 因此 AutoJs6 需要存储权限; 插件本身不需要额外权限."
+  ],
+  "instruction_h3_faq": "常见问题",
+  "instruction_faq": [
+    {
+      "q": "媒体信息对话框中 \"MediaInfo\" 按钮不可用的原因",
+      "a": "本插件未启用或无法解析该文件时, 该按钮不可用, 对话框只显示基本信息. 在插件中心启用本插件后重新打开对话框即可."
+    },
+    {
+      "q": "调用 `mediainfo` 时抛出异常的原因",
+      "a": "AutoJs6 找不到可用的 MediaInfo 插件时调用会抛出异常, 通常是本插件在插件中心被关闭, 或版本与 AutoJs6 不兼容. 文件不存在时同样会抛出异常."
+    }
+  ],
+  "instruction_p_more": "完整的方法与字段说明见 [AutoJs6 文档 > 媒体信息]({{ docs_mediainfo_url }}), 其他信息见 [项目主页]({{ repo_url }})."
 }

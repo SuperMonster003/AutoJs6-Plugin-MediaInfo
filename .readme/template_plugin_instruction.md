@@ -1,51 +1,42 @@
-{{ p_introduction_what }}
+{{ instruction_p_what }}
 
-### {{ h3_usage }}
+### {{ instruction_h3_start }}
 
-{{ placeholder_usage_steps }}
+{{ placeholder_instruction_start_steps }}
 
-{{ p_usage_note }}
+### {{ instruction_h3_script }}
 
-### {{ h3_script_api }}
+{{ instruction_p_script }}
 
-{{ p_script_api_node }}:
+```js
+let info = mediainfo("./sample.mp4");
+console.log(info.general.format);
+console.log(info.video.width);
+console.log(info.audio("BitRate"));
+console.log(mediainfo.get("./sample.mp4", "audio", "SamplingRate"));
+```
 
-```javascript
+{{ instruction_p_script_node }}
+
+```js
 "nodejs";
-
 const mediainfo = require("mediainfo");
 
 (async () => {
   const snapshot = await mediainfo.read("sample.mp4");
   console.log(snapshot.sections.general[0].format);
-
-  const duration = await mediainfo.get("sample.mp4", "general", "Duration");
-  console.log(duration);
+  console.log(await mediainfo.get("sample.mp4", "general", "Duration"));
 })();
 ```
 
-{{ p_script_api_node_note }}
+{{ placeholder_instruction_script_notes }}
 
-{{ p_script_api_rhino }}:
+### {{ instruction_h3_requirements }}
 
-```javascript
-const mi = mediainfo("/sdcard/Download/sample.mp4");
+{{ placeholder_instruction_requirements }}
 
-console.log(mi.general.format);
-console.log(mi.video.width);
-console.log(mi.audio("BitRate"));
-```
+### {{ instruction_h3_faq }}
 
-{{ p_script_api_rhino_note }}
+{{ placeholder_instruction_faq }}
 
-### {{ h3_stream_kinds }}
-
-{{ p_stream_kinds }}:
-
-```text
-{{ stream_kinds }}
-```
-
-{{ p_stream_kinds_note }}
-
-{{ p_instruction_docs }}
+{{ instruction_p_more }}

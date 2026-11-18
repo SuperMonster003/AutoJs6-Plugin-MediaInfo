@@ -1,53 +1,53 @@
-MediaInfo 外掛 (MediaInfo Plugin) 為 AutoJs6 提供媒體檔案資訊讀取能力. 安裝後, 腳本只需一行程式碼即可取得視訊, 音訊, 圖片等檔案的容器格式, 編碼, 時長, 解析度, 位元速率, 聲道等上百項技術參數, AutoJs6 檔案清單中的媒體資訊對話方塊也將由本外掛提供完整解析報告. 解析能力來自與桌面端 MediaInfo 同源的開源程式庫 MediaInfoLib.
+MediaInfo 外掛為 AutoJs6 讀取影片, 音訊與圖片檔案的技術資訊, 例如容器格式, 編碼, 時長, 解析度, 位元率與聲道. 指令碼透過 `mediainfo` 模組取得這些資訊, AutoJs6 檔案管理員中的媒體資訊對話方塊也由本外掛提供完整報告. 解析能力來自開放原始碼函式庫 MediaInfoLib.
 
-### 使用方法
+### 開始使用
 
-1. 從 [Releases](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo/releases) 頁面下載與裝置相符的外掛 APK 並安裝到執行 AutoJs6 的裝置上; 拿不準選哪個時, 可直接選 `universal` 套件, 或參考下方 `如何選擇安裝套件`.
-2. 開啟 AutoJs6 的外掛中心, 確認 `MediaInfo` 外掛已被識別並處於啟用狀態.
-3. 在腳本中按下方 `腳本 API` 的範例呼叫 `mediainfo` 模組; 也可以在 AutoJs6 檔案清單中開啟媒體檔案的媒體資訊對話方塊直接檢視完整報告.
+1. 確認 AutoJs6 外掛中心裡本外掛已啟用.
+2. 在 AutoJs6 的檔案管理員中輕觸一個影片或音訊檔案, 在彈出的對話方塊中輕觸 "MediaInfo", 即可查看完整報告.
+3. 在指令碼中呼叫 `mediainfo("檔案路徑")` 讀取同樣的資訊, 範例見下文.
 
-若外掛中心未顯示該外掛, 請先將 AutoJs6 升級到較新版本 (內部版本號 3923 及以上). 外掛自身支援 Android 7.0 (API 24) 及以上的裝置.
+### 在指令碼中使用
 
-### 腳本 API
+Rhino 指令碼中, `mediainfo(path)` 同步回傳解析後的物件. 串流類型 (`general`, `video`, `audio` 等) 可以作為屬性讀取已解析的欄位, 也可以作為函式查詢 MediaInfo 的原生參數:
 
-Node 環境 (腳本首行宣告 `"nodejs"`) 中透過 `require("mediainfo")` 取得模組, 全部方法回傳 Promise:
+```js
+let info = mediainfo("./sample.mp4");
+console.log(info.general.format);
+console.log(info.video.width);
+console.log(info.audio("BitRate"));
+console.log(mediainfo.get("./sample.mp4", "audio", "SamplingRate"));
+```
 
-```javascript
+Node.js 指令碼中透過 `require("mediainfo")` 載入, 方法均回傳 Promise:
+
+```js
 "nodejs";
-
 const mediainfo = require("mediainfo");
 
 (async () => {
   const snapshot = await mediainfo.read("sample.mp4");
   console.log(snapshot.sections.general[0].format);
-
-  const duration = await mediainfo.get("sample.mp4", "general", "Duration");
-  console.log(duration);
+  console.log(await mediainfo.get("sample.mp4", "general", "Duration"));
 })();
 ```
 
-`read(path, options?)` 傳回結構化快照 (見下文); `get(path, streamKind, parameter, options?)` 傳回參數原始文字. 相對路徑以工作目錄為基準, 亦支援絕對路徑及上層目錄, 檔案須在 Android 允許宿主讀取的範圍內. 請傳入檔案路徑, 而非 content URI.
+- `mediainfo.get(path, streamKind, parameter)` 回傳單一參數的原始文字, `streamKind` 可為 `general`, `video`, `audio`, `text` 等; 不存在的串流或參數回傳空字串.
+- 傳入檔案路徑而不是 content URI, 相對路徑依指令碼的工作目錄解析; 檔案需位於 AutoJs6 有權讀取的位置.
+- Bun 中透過 `host.mediainfo` 使用, 需先在 Bun Runtime 外掛的設定頁開啟 `mediainfo.control`.
 
-Rhino 環境 (AutoJs6 預設腳本引擎) 中 `mediainfo` 為全域模組, `mediainfo(path)` 與 `mediainfo.read(path)` 等價, 同步回傳解析物件:
+### 執行需求
 
-```javascript
-const mi = mediainfo("/sdcard/Download/sample.mp4");
+- Android 7.0 或更高版本, AutoJs6 6.8.0 或更高版本.
+- 讀取的檔案由 AutoJs6 開啟, 因此 AutoJs6 需要儲存空間權限; 外掛本身不需要額外權限.
 
-console.log(mi.general.format);
-console.log(mi.video.width);
-console.log(mi.audio("BitRate"));
-```
+### 常見問題
 
-回傳物件上, `path` 與 `inform` 分別為解析後的路徑與完整文字報告; 各串流類型 (如 `general`, `video`, `audio`) 既可作為屬性讀取已解析欄位 (如 `mi.video.width`, 欄位名為 camelCase), 也可作為函式即時查詢原始參數 (如 `mi.audio("BitRate")`). Rhino 腳本可存取主程式有權讀取的任意路徑.
+**媒體資訊對話方塊中 "MediaInfo" 按鈕無法使用的原因**
 
-### 串流類型
+本外掛未啟用或無法解析該檔案時, 該按鈕無法使用, 對話方塊只顯示基本資訊. 在外掛中心啟用本外掛後重新開啟對話方塊即可.
 
-`get()` 的 `streamKind` 參數支援以下串流類型:
+**呼叫 `mediainfo` 時拋出例外的原因**
 
-```text
-general, video, audio, text, other, image, menu
-```
+AutoJs6 找不到可用的 MediaInfo 外掛時呼叫會拋出例外, 通常是本外掛在外掛中心被關閉, 或版本與 AutoJs6 不相容. 檔案不存在時同樣會拋出例外.
 
-`streamKind` 不區分大小寫, 會對應到 MediaInfo 原生串流類型; 查詢不存在的串流或無值參數時回傳空字串.
-
-更多用法與欄位說明可參閱 [AutoJs6 MediaInfo 文件](https://docs.autojs6.com/#/mediainfo) 與 [專案主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo).
+完整的方法與欄位說明見 [AutoJs6 文件 > 媒體資訊](https://docs.autojs6.com/#/mediainfo), 其他資訊見 [專案主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo).

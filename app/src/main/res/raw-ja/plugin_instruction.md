@@ -1,53 +1,53 @@
-MediaInfo プラグイン (MediaInfo Plugin) は AutoJs6 にメディアファイル情報の読み取り機能を提供します. インストール後は, スクリプト 1 行で動画, 音声, 画像ファイルのコンテナ形式, コーデック, 再生時間, 解像度, ビットレート, チャンネル数など数百項目の技術情報を取得でき, AutoJs6 のファイル一覧にあるメディア情報ダイアログも本プラグインによる完全な解析レポートを表示します. 解析エンジンには, デスクトップ版 MediaInfo と同じオープンソースライブラリ MediaInfoLib を採用しています.
+MediaInfo プラグインは, 動画, 音声, 画像ファイルの技術情報 (コンテナー形式, コーデック, 再生時間, 解像度, ビットレート, チャンネルなど) を AutoJs6 のために読み取ります. スクリプトは `mediainfo` モジュールでこれらの情報を取得でき, AutoJs6 のファイルマネージャーのメディア情報ダイアログでも本プラグインが完全なレポートを提供します. 解析にはオープンソースライブラリ MediaInfoLib を使用しています.
 
-### 使用方法
+### はじめに
 
-1. [Releases](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo/releases) ページから端末に合ったプラグイン APK をダウンロードし, AutoJs6 が動作する端末にインストールします. 迷ったときは `universal` 版を選ぶか, 下の `インストールパッケージの選び方` を参照してください.
-2. AutoJs6 のプラグインセンターを開き, `MediaInfo` プラグインが認識され有効になっていることを確認します.
-3. 下の `スクリプト API` の例に従ってスクリプトから `mediainfo` モジュールを呼び出します. AutoJs6 のファイル一覧でメディアファイルのメディア情報ダイアログを開き, 完全なレポートを直接確認することもできます.
+1. AutoJs6 のプラグインセンターで本プラグインが有効になっていることを確認します.
+2. AutoJs6 のファイルマネージャーで動画または音声ファイルをタップし, 表示されたダイアログで "MediaInfo" をタップすると, 完全なレポートを確認できます.
+3. スクリプトで `mediainfo("ファイルパス")` を呼び出すと, 同じ情報を読み取れます. 例は以下を参照してください.
 
-プラグインセンターにプラグインが表示されない場合は, まず AutoJs6 を新しいバージョン (内部ビルド 3923 以上) に更新してください. プラグイン自体は Android 7.0 (API 24) 以上の端末をサポートします.
+### スクリプトでの使い方
 
-### スクリプト API
+Rhino スクリプトでは, `mediainfo(path)` が解析済みのオブジェクトを同期的に返します. ストリーム種別 (`general`, `video`, `audio` など) は, 解析済みフィールドを読むプロパティとしても, MediaInfo のネイティブパラメーターを問い合わせる関数としても使えます:
 
-Node 環境 (スクリプト先頭で `"nodejs"` を宣言) では `require("mediainfo")` でモジュールを取得し, すべてのメソッドが Promise を返します:
+```js
+let info = mediainfo("./sample.mp4");
+console.log(info.general.format);
+console.log(info.video.width);
+console.log(info.audio("BitRate"));
+console.log(mediainfo.get("./sample.mp4", "audio", "SamplingRate"));
+```
 
-```javascript
+Node.js スクリプトでは `require("mediainfo")` で読み込み, メソッドはすべて Promise を返します:
+
+```js
 "nodejs";
-
 const mediainfo = require("mediainfo");
 
 (async () => {
   const snapshot = await mediainfo.read("sample.mp4");
   console.log(snapshot.sections.general[0].format);
-
-  const duration = await mediainfo.get("sample.mp4", "general", "Duration");
-  console.log(duration);
+  console.log(await mediainfo.get("sample.mp4", "general", "Duration"));
 })();
 ```
 
-`read(path, options?)` は構造化スナップショットを返し (下記参照), `get(path, streamKind, parameter, options?)` はパラメーターの元のテキストを返します. 相対パスは作業ディレクトリを基準に解決されます. 絶対パスと親ディレクトリも使用できますが, Android がホストに読み取りを許可している必要があります. content URI ではなくファイルパスを渡してください.
+- `mediainfo.get(path, streamKind, parameter)` は 1 つのパラメーターの生のテキストを返します. `streamKind` には `general`, `video`, `audio`, `text` などを指定でき, 存在しないストリームやパラメーターでは空文字列を返します.
+- content URI ではなくファイルパスを渡してください. 相対パスはスクリプトの作業ディレクトリを基準に解決され, ファイルは AutoJs6 が読み取りを許可された場所にある必要があります.
+- Bun では, Bun Runtime プラグインの設定ページで `mediainfo.control` をオンにしてから `host.mediainfo` を使います.
 
-Rhino 環境 (AutoJs6 の既定スクリプトエンジン) では `mediainfo` はグローバルモジュールで, `mediainfo(path)` と `mediainfo.read(path)` は等価であり, 解析オブジェクトを同期的に返します:
+### 動作要件
 
-```javascript
-const mi = mediainfo("/sdcard/Download/sample.mp4");
+- Android 7.0 以降, AutoJs6 6.8.0 以降.
+- 読み取るファイルは AutoJs6 が開くため, AutoJs6 にストレージの権限が必要です. プラグイン自体に追加の権限は不要です.
 
-console.log(mi.general.format);
-console.log(mi.video.width);
-console.log(mi.audio("BitRate"));
-```
+### よくある質問
 
-返されたオブジェクトの `path` と `inform` はそれぞれ解決済みパスと完全なテキストレポートです. 各ストリーム種別 (`general`, `video`, `audio` など) は, 解析済みフィールドを公開するプロパティ (例: `mi.video.width`, フィールド名は camelCase) としても, 生パラメータをリアルタイムに問い合わせる関数 (例: `mi.audio("BitRate")`) としても機能します. Rhino スクリプトはホストが読み取り可能な任意のパスにアクセスできます.
+**メディア情報ダイアログの "MediaInfo" ボタンが使用できない理由**
 
-### ストリーム種別
+本プラグインが有効でないか, ファイルを解析できない場合, ボタンは使用できず, ダイアログには基本情報だけが表示されます. プラグインセンターで本プラグインを有効にしてから, ダイアログを開き直してください.
 
-`get()` の `streamKind` パラメータは次のストリーム種別をサポートします:
+**`mediainfo` の呼び出しで例外が発生する理由**
 
-```text
-general, video, audio, text, other, image, menu
-```
+AutoJs6 が使用可能な MediaInfo プラグインを見つけられないと, 呼び出しは例外を投げます. 多くの場合, 本プラグインがプラグインセンターでオフになっているか, バージョンが AutoJs6 と互換性がありません. ファイルが存在しない場合も例外が発生します.
 
-`streamKind` は大文字小文字を区別せず, MediaInfo のネイティブストリーム種別にマップされます. 存在しないストリームや値のないパラメータを問い合わせると空文字列が返ります.
-
-より詳しい使い方とフィールドの説明は [AutoJs6 MediaInfo ドキュメント](https://docs.autojs6.com/#/mediainfo) と [プロジェクトホームページ](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo) を参照してください.
+すべてのメソッドとフィールドは [AutoJs6 ドキュメント > メディア情報](https://docs.autojs6.com/#/mediainfo) を, その他の情報は [プロジェクトホームページ](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo) を参照してください.

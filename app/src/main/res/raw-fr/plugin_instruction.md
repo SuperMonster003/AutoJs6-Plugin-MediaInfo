@@ -1,53 +1,53 @@
-Le plugin MediaInfo (MediaInfo Plugin) apporte a AutoJs6 la lecture des informations des fichiers multimédias. Une fois installé, une seule ligne de script suffit pour obtenir des centaines de paramètres techniques des fichiers vidéo, audio et image, tels que le format du conteneur, le codec, la durée, la résolution, le débit et les canaux; la boite de dialogue d'informations multimédias de la liste de fichiers d'AutoJs6 affiche également le rapport complet fourni par ce plugin. L'analyse repose sur MediaInfoLib, la bibliothèque open source qui anime l'application MediaInfo de bureau.
+Le plugin MediaInfo lit pour AutoJs6 les informations techniques des fichiers vidéo, audio et image, comme le format du conteneur, les codecs, la durée, la résolution, le débit et les canaux. Les scripts les obtiennent via le module `mediainfo`, et le plugin fournit aussi le rapport complet dans la boîte de dialogue d'informations multimédias du gestionnaire de fichiers d'AutoJs6. L'analyse repose sur la bibliothèque libre MediaInfoLib.
 
-### Utilisation
+### Prise en main
 
-1. Téléchargez l'APK du plugin correspondant a l'appareil depuis la page [Releases](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo/releases) et installez-le sur l'appareil exécutant AutoJs6; en cas de doute, choisissez le paquet `universal` ou consultez `Choisir un APK` ci-dessous.
-2. Ouvrez le centre de plugins d'AutoJs6 et vérifiez que le plugin `MediaInfo` est reconnu et activé.
-3. Appelez le module `mediainfo` dans les scripts comme montré dans `API De Script` ci-dessous, ou ouvrez la boite de dialogue d'informations multimédias d'un fichier dans la liste de fichiers d'AutoJs6 pour consulter directement le rapport complet.
+1. Vérifiez que ce plugin est activé dans le Centre des plugins d'AutoJs6.
+2. Touchez un fichier vidéo ou audio dans le gestionnaire de fichiers d'AutoJs6, puis touchez "MediaInfo" dans la boîte de dialogue pour afficher le rapport complet.
+3. Appelez `mediainfo("chemin du fichier")` dans un script pour lire les mêmes informations. Des exemples suivent.
 
-Si le plugin n'apparait pas dans le centre de plugins, mettez d'abord AutoJs6 a niveau vers une version récente (build interne 3923 ou supérieur). Le plugin lui-même prend en charge les appareils sous Android 7.0 (API 24) et supérieur.
+### Utilisation dans les scripts
 
-### API De Script
+Dans les scripts Rhino, `mediainfo(path)` renvoie de façon synchrone l'objet analysé. Les types de flux (`general`, `video`, `audio`, etc.) servent à la fois de propriétés pour lire les champs analysés et de fonctions pour interroger les paramètres natifs de MediaInfo:
 
-Dans l'environnement Node (scripts commençant par la directive `"nodejs"`), obtenez le module via `require("mediainfo")`; toutes les méthodes renvoient une Promise:
+```js
+let info = mediainfo("./sample.mp4");
+console.log(info.general.format);
+console.log(info.video.width);
+console.log(info.audio("BitRate"));
+console.log(mediainfo.get("./sample.mp4", "audio", "SamplingRate"));
+```
 
-```javascript
+Dans les scripts Node.js, chargez le module avec `require("mediainfo")`; toutes les méthodes renvoient une Promise:
+
+```js
 "nodejs";
-
 const mediainfo = require("mediainfo");
 
 (async () => {
   const snapshot = await mediainfo.read("sample.mp4");
   console.log(snapshot.sections.general[0].format);
-
-  const duration = await mediainfo.get("sample.mp4", "general", "Duration");
-  console.log(duration);
+  console.log(await mediainfo.get("sample.mp4", "general", "Duration"));
 })();
 ```
 
-`read(path, options?)` renvoie un instantané structuré (voir ci-dessous); `get(path, streamKind, parameter, options?)` renvoie le texte brut du paramètre. Les chemins relatifs partent du répertoire de travail; les chemins absolus et les répertoires parents sont aussi acceptés si Android autorise leur lecture par l’hôte. Fournissez un chemin de fichier, pas une URI content.
+- `mediainfo.get(path, streamKind, parameter)` renvoie le texte brut d'un paramètre; `streamKind` peut valoir `general`, `video`, `audio`, `text`, etc. Un flux ou un paramètre absent renvoie une chaîne vide.
+- Passez un chemin de fichier et non une URI content; les chemins relatifs sont résolus par rapport au répertoire de travail du script. Le fichier doit se trouver à un emplacement qu'AutoJs6 peut lire.
+- Dans Bun, utilisez `host.mediainfo` après avoir activé `mediainfo.control` dans la page de paramètres du plugin Bun Runtime.
 
-Dans l'environnement Rhino (moteur de script par défaut d'AutoJs6), `mediainfo` est un module global; `mediainfo(path)` et `mediainfo.read(path)` sont équivalents et renvoient de manière synchrone un objet analysé:
+### Prérequis
 
-```javascript
-const mi = mediainfo("/sdcard/Download/sample.mp4");
+- Android 7.0 ou version ultérieure, AutoJs6 6.8.0 ou version ultérieure.
+- AutoJs6 ouvre les fichiers lus, il a donc besoin de l'autorisation de stockage; le plugin lui-même ne nécessite aucune autorisation supplémentaire.
 
-console.log(mi.general.format);
-console.log(mi.video.width);
-console.log(mi.audio("BitRate"));
-```
+### Questions fréquentes
 
-Sur l'objet renvoyé, `path` et `inform` contiennent le chemin résolu et le rapport texte complet; chaque type de flux (comme `general`, `video`, `audio`) fonctionne a la fois comme propriété exposant les champs analysés (comme `mi.video.width`, noms de champs en camelCase) et comme fonction pour interroger en direct les paramètres bruts (comme `mi.audio("BitRate")`). Les scripts Rhino peuvent accéder a tout chemin que l'hôte est autorisé a lire.
+**Raisons pour lesquelles le bouton "MediaInfo" de la boîte de dialogue est indisponible**
 
-### Types De Flux
+Lorsque ce plugin n'est pas activé ou ne peut pas analyser le fichier, le bouton est indisponible et la boîte de dialogue n'affiche que les informations de base. Activez ce plugin dans le Centre des plugins, puis rouvrez la boîte de dialogue.
 
-Le paramètre `streamKind` de `get()` prend en charge les types de flux suivants:
+**Raisons pour lesquelles un appel à `mediainfo` lève une exception**
 
-```text
-general, video, audio, text, other, image, menu
-```
+Un appel lève une exception lorsque AutoJs6 ne trouve aucun plugin MediaInfo utilisable, le plus souvent parce que ce plugin est désactivé dans le Centre des plugins ou que sa version n'est pas compatible avec AutoJs6. Un fichier inexistant lève aussi une exception.
 
-`streamKind` est insensible a la casse et correspond aux types de flux natifs de MediaInfo; interroger un flux inexistant ou un paramètre sans valeur renvoie une chaine vide.
-
-Pour plus de détails d'utilisation et la référence des champs, consultez la [documentation AutoJs6 MediaInfo](https://docs.autojs6.com/#/mediainfo) et la [page du projet](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo).
+Toutes les méthodes et tous les champs sont décrits dans [Documentation AutoJs6 > MediaInfo](https://docs.autojs6.com/#/mediainfo); les autres informations se trouvent sur la [page du projet](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo).
