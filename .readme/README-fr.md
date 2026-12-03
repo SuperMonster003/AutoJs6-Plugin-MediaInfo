@@ -300,6 +300,7 @@ Les capacités prévues du plugin et leur état d'avancement sont maintenus sous
 
 _2026/12/03_
 
+- `Correction` Un script lisant un fichier d'un répertoire privé d'AutoJs6 (comme files ou cache) obtenait "Error opening file..." au lieu des informations multimédias
 - `Amélioration` Réécriture des instructions affichées dans le Centre des plugins en quatre parties: prise en main, utilisation dans les scripts, prérequis et questions fréquentes
 - `Amélioration` Remplacement des liens vers autojs6.com par leurs adresses GitHub (ce domaine expire en mars 2027)
 

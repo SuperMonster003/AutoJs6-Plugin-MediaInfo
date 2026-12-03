@@ -300,6 +300,7 @@ The plugin's planned capabilities and their completion status are maintained as 
 
 _2026/12/03_
 
+- `Fix` Issue where scripts got "Error opening file..." instead of media information when reading files in private directories of AutoJs6 (such as the files or cache directory)
 - `Improvement` Rewrote the instructions shown in Plugin Center in four parts: getting started, using it in scripts, requirements and FAQ
 - `Improvement` Updated the links to autojs6.com to their GitHub addresses (the domain expires in March 2027)
 

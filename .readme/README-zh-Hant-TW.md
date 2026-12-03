@@ -300,6 +300,7 @@ snapshot schema: autojs6-plugin-mediainfo-snapshot-v1
 
 _2026/12/03_
 
+- `修復` 腳本讀取 AutoJs6 私有目錄 (如 files 或 cache 目錄) 中的檔案時得到 "Error opening file...", 無法取得媒體資訊的問題
 - `最佳化` 外掛中心中的使用說明重新撰寫, 分為開始使用, 在指令碼中使用, 執行需求與常見問題四部分
 - `最佳化` 指向 autojs6.com 的連結改為 GitHub 上的網址 (該網域將於 2027 年 3 月到期)
 

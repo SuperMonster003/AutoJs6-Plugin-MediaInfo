@@ -8,6 +8,7 @@
 
 ###### 2026/12/03
 
+* `Corrección` Un script que leía un archivo de un directorio privado de AutoJs6 (como files o cache) obtenía "Error opening file..." en lugar de la información multimedia
 * `Mejora` Se reescribieron las instrucciones del Centro de plugins en cuatro partes: primeros pasos, uso en scripts, requisitos y preguntas frecuentes
 * `Mejora` Se reemplazaron los enlaces a autojs6.com por sus direcciones en GitHub (el dominio caduca en marzo de 2027)
 
