@@ -296,6 +296,13 @@ snapshot schema: autojs6-plugin-mediainfo-snapshot-v1
 
 ******
 
+#### v2.1.5
+
+_2026/12/03_
+
+- `优化` 插件中心中的使用说明重新编写, 分为开始使用, 在脚本中使用, 运行要求与常见问题四部分
+- `优化` 指向 autojs6.com 的链接改为 GitHub 上的地址 (该域名将于 2027 年 3 月到期)
+
 #### v2.1.4
 
 _2026/10/05_
@@ -309,14 +316,6 @@ _2026/09/19_
 
 - `修复` AGP 9.1 构建时的 SDK XML v4 解析警告, 以及 JVM 单元测试误触发 APK 原生库对齐检查的问题 (共享构建插件 1.8.3)
 - `优化` compileSdk/targetSdk 升级至 37 (Android 17)
-
-#### v2.1.2
-
-_2026/09/13_
-
-- `修复` 旧 APK 被误用为新版本发布产物的问题, 归集时校验当前版本及签名
-- `修复` 插件信息中的构建日期受构建环境语言影响, 未统一使用英文格式的问题
-- `优化` 统一宿主激活流程, 插件信息及多语言文档, 并完善签名发布校验
 
 ##### 更多发行历史可参阅
 
@@ -352,9 +351,9 @@ git submodule update --init --recursive
 .\gradlew.bat :app:assembleRelease
 ```
 
-发布归档可运行 `:app:appendDigestToReleasedFiles` 任务, 将 `app/release` 下的 APK 复制到 `app/releases` 并重命名为 `autojs6-plugin-mediainfo-v2.1.4-<abi>-<crc32>.apk` 形式.
+发布归档可运行 `:app:appendDigestToReleasedFiles` 任务, 将 `app/release` 下的 APK 复制到 `app/releases` 并重命名为 `autojs6-plugin-mediainfo-v2.1.5-<abi>-<crc32>.apk` 形式.
 
-构建参数集中于 `version.properties`: 最低 SDK 24 (Android 7.0), 目标 SDK 37, 当前版本 2.1.4.
+构建参数集中于 `version.properties`: 最低 SDK 24 (Android 7.0), 目标 SDK 37, 当前版本 2.1.5.
 
 ******
 
