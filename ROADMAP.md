@@ -1,9 +1,11 @@
 # AutoJs6-Plugin-MediaInfo 开发路线图 (Roadmap)
 
+> 本项目已于 2026-12 停止维护, 以下未勾选的条目没有实施.
+
 更新日期: 2026-09-10
 
 本文档以可勾选清单维护 MediaInfo 插件的能力现状与演进规划, 按里程碑组织.
-未勾选条目表示规划意向而非当前版本能力; 欢迎通过 [Issues](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo/issues) 参与讨论或认领条目.
+未勾选条目表示规划意向而非当前版本能力.
 
 ******
 

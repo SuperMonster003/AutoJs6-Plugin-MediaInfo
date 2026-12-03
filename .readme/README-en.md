@@ -286,7 +286,7 @@ Media parsing is powered by the bundled MediaInfoLib native libraries.
 
 ******
 
-The plugin's planned capabilities and their completion status are maintained as a checkable list in ROADMAP.md, organized by milestones with acceptance criteria, covering stream index queries, copy-free parsing, dynamic ABI reporting, native library evolution, and continuous integration. Unchecked items are intentions rather than shipped capabilities; discussion via Issues is welcome.
+The plugin's planned capabilities and their completion status are maintained as a checkable list in ROADMAP.md, organized by milestones with acceptance criteria, covering stream index queries, copy-free parsing, dynamic ABI reporting, native library evolution, and continuous integration. Unchecked items were not implemented.
 
 - [View ROADMAP.md](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo/blob/master/ROADMAP.md)
 

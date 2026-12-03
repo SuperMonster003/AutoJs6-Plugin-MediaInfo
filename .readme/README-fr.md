@@ -286,7 +286,7 @@ L'analyse multimédia utilise les bibliothèques natives MediaInfoLib incluses.
 
 ******
 
-Les capacités prévues du plugin et leur état d'avancement sont maintenus sous forme de liste cochable dans ROADMAP.md, organisée par jalons avec critères d'acceptation, couvrant les requêtes par indice de flux, l'analyse sans copie, le rapport ABI dynamique, l'évolution de la bibliothèque native et l'intégration continue. Les éléments non cochés sont des intentions et non des capacités livrées; les discussions via Issues sont bienvenues.
+Les capacités prévues du plugin et leur état d'avancement sont maintenus sous forme de liste cochable dans ROADMAP.md, organisée par jalons avec critères d'acceptation, couvrant les requêtes par indice de flux, l'analyse sans copie, le rapport ABI dynamique, l'évolution de la bibliothèque native et l'intégration continue. Les éléments non cochés n'ont pas été implémentés.
 
 - [Voir ROADMAP.md](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo/blob/master/ROADMAP.md)
 

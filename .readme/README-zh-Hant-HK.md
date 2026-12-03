@@ -286,7 +286,7 @@ snapshot schema: autojs6-plugin-mediainfo-snapshot-v1
 
 ******
 
-插件的能力規劃與完成情況以可勾選清單維護在 ROADMAP.md 中, 按里程碑組織並附驗收條件, 涵蓋跨流查詢, 免拷貝解析, 動態 ABI 上報, 原生庫演進與持續集成等方向. 未勾選條目表示規劃意向而非目前版本能力, 歡迎通過 Issues 參與討論.
+插件的能力規劃與完成情況以可勾選清單維護在 ROADMAP.md 中, 按里程碑組織並附驗收條件, 涵蓋跨流查詢, 免拷貝解析, 動態 ABI 上報, 原生庫演進與持續集成等方向. 未勾選條目沒有實施.
 
 - [查看 ROADMAP.md](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo/blob/master/ROADMAP.md)
 

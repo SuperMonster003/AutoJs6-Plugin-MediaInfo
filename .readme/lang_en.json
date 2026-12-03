@@ -100,7 +100,7 @@
   "p_contract_service": "`MediainfoPluginService` exposes six methods, `getInfo`/`inform`/`get`/`snapshot`/`getDetail`/`countGet`, through the AIDL interface `IMediainfoPlugin`; media content is passed as a read-only `ParcelFileDescriptor` plus a display name, and `snapshot` additionally accepts a `Bundle` of options carrying `includeInform`/`includeSections`. Both the service and `WakeActivity` are guarded by the `org.autojs.permission.PLUGIN` permission.",
   "p_abi_reporting": "Media parsing is powered by the bundled MediaInfoLib native libraries.",
   "h3_roadmap": "Roadmap",
-  "p_roadmap": "The plugin's planned capabilities and their completion status are maintained as a checkable list in ROADMAP.md, organized by milestones with acceptance criteria, covering stream index queries, copy-free parsing, dynamic ABI reporting, native library evolution, and continuous integration. Unchecked items are intentions rather than shipped capabilities; discussion via Issues is welcome.",
+  "p_roadmap": "The plugin's planned capabilities and their completion status are maintained as a checkable list in ROADMAP.md, organized by milestones with acceptance criteria, covering stream index queries, copy-free parsing, dynamic ABI reporting, native library evolution, and continuous integration. Unchecked items were not implemented.",
   "text_link_roadmap": "View ROADMAP.md",
   "h3_release_history": "Release History",
   "h5_for_more_release_history": "For more release history",

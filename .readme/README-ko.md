@@ -286,7 +286,7 @@ snapshot schema: autojs6-plugin-mediainfo-snapshot-v1
 
 ******
 
-플러그인의 기능 계획과 완료 현황은 ROADMAP.md 에서 체크 가능한 목록으로 관리되며, 마일스톤별로 정리되고 수용 기준이 첨부되어 있습니다. 스트림 번호 조회, 복사 없는 분석, 동적 ABI 보고, 네이티브 라이브러리 진화, 지속적 통합 등을 다룹니다. 체크되지 않은 항목은 계획 의도일 뿐 현재 버전의 기능이 아니며, Issues 를 통한 토론을 환영합니다.
+플러그인의 기능 계획과 완료 현황은 ROADMAP.md 에서 체크 가능한 목록으로 관리되며, 마일스톤별로 정리되고 수용 기준이 첨부되어 있습니다. 스트림 번호 조회, 복사 없는 분석, 동적 ABI 보고, 네이티브 라이브러리 진화, 지속적 통합 등을 다룹니다. 체크되지 않은 항목은 구현되지 않았습니다.
 
 - [ROADMAP.md 보기](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo/blob/master/ROADMAP.md)
 

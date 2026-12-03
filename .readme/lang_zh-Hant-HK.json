@@ -100,7 +100,7 @@
   "p_contract_service": "`MediainfoPluginService` 通過 AIDL 接口 `IMediainfoPlugin` 暴露 `getInfo`/`inform`/`get`/`snapshot`/`getDetail`/`countGet` 六個方法; 媒體內容以只讀 `ParcelFileDescriptor` 加顯示名傳參, `snapshot` 另接受包含 `includeInform`/`includeSections` 的 `Bundle` 選項. 服務與 `WakeActivity` 均受 `org.autojs.permission.PLUGIN` 權限保護.",
   "p_abi_reporting": "媒體解析由內置的 MediaInfoLib 原生庫提供.",
   "h3_roadmap": "開發路線圖",
-  "p_roadmap": "插件的能力規劃與完成情況以可勾選清單維護在 ROADMAP.md 中, 按里程碑組織並附驗收條件, 涵蓋跨流查詢, 免拷貝解析, 動態 ABI 上報, 原生庫演進與持續集成等方向. 未勾選條目表示規劃意向而非目前版本能力, 歡迎通過 Issues 參與討論.",
+  "p_roadmap": "插件的能力規劃與完成情況以可勾選清單維護在 ROADMAP.md 中, 按里程碑組織並附驗收條件, 涵蓋跨流查詢, 免拷貝解析, 動態 ABI 上報, 原生庫演進與持續集成等方向. 未勾選條目沒有實施.",
   "text_link_roadmap": "查看 ROADMAP.md",
   "h3_release_history": "發行歷史",
   "h5_for_more_release_history": "更多發行歷史可參閱",

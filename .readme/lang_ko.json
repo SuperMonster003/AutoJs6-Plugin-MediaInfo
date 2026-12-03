@@ -100,7 +100,7 @@
   "p_contract_service": "`MediainfoPluginService` 는 AIDL 인터페이스 `IMediainfoPlugin` 을 통해 `getInfo`/`inform`/`get`/`snapshot`/`getDetail`/`countGet` 여섯 가지 메서드를 노출합니다. 미디어 내용은 읽기 전용 `ParcelFileDescriptor` 와 표시 이름으로 전달되며, `snapshot` 은 추가로 `includeInform`/`includeSections` 를 담은 `Bundle` 옵션을 받습니다. 서비스와 `WakeActivity` 모두 `org.autojs.permission.PLUGIN` 권한으로 보호됩니다.",
   "p_abi_reporting": "미디어 분석에는 포함된 MediaInfoLib 네이티브 라이브러리를 사용합니다.",
   "h3_roadmap": "개발 로드맵",
-  "p_roadmap": "플러그인의 기능 계획과 완료 현황은 ROADMAP.md 에서 체크 가능한 목록으로 관리되며, 마일스톤별로 정리되고 수용 기준이 첨부되어 있습니다. 스트림 번호 조회, 복사 없는 분석, 동적 ABI 보고, 네이티브 라이브러리 진화, 지속적 통합 등을 다룹니다. 체크되지 않은 항목은 계획 의도일 뿐 현재 버전의 기능이 아니며, Issues 를 통한 토론을 환영합니다.",
+  "p_roadmap": "플러그인의 기능 계획과 완료 현황은 ROADMAP.md 에서 체크 가능한 목록으로 관리되며, 마일스톤별로 정리되고 수용 기준이 첨부되어 있습니다. 스트림 번호 조회, 복사 없는 분석, 동적 ABI 보고, 네이티브 라이브러리 진화, 지속적 통합 등을 다룹니다. 체크되지 않은 항목은 구현되지 않았습니다.",
   "text_link_roadmap": "ROADMAP.md 보기",
   "h3_release_history": "릴리스 기록",
   "h5_for_more_release_history": "더 많은 릴리스 기록",

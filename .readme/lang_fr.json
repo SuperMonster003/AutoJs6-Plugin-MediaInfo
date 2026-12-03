@@ -100,7 +100,7 @@
   "p_contract_service": "`MediainfoPluginService` expose six méthodes, `getInfo`/`inform`/`get`/`snapshot`/`getDetail`/`countGet`, via l'interface AIDL `IMediainfoPlugin`; le contenu multimédia est transmis sous forme de `ParcelFileDescriptor` en lecture seule plus un nom d'affichage, et `snapshot` accepte en outre un `Bundle` d'options portant `includeInform`/`includeSections`. Le service et `WakeActivity` sont tous deux protégés par la permission `org.autojs.permission.PLUGIN`.",
   "p_abi_reporting": "L'analyse multimédia utilise les bibliothèques natives MediaInfoLib incluses.",
   "h3_roadmap": "Feuille De Route",
-  "p_roadmap": "Les capacités prévues du plugin et leur état d'avancement sont maintenus sous forme de liste cochable dans ROADMAP.md, organisée par jalons avec critères d'acceptation, couvrant les requêtes par indice de flux, l'analyse sans copie, le rapport ABI dynamique, l'évolution de la bibliothèque native et l'intégration continue. Les éléments non cochés sont des intentions et non des capacités livrées; les discussions via Issues sont bienvenues.",
+  "p_roadmap": "Les capacités prévues du plugin et leur état d'avancement sont maintenus sous forme de liste cochable dans ROADMAP.md, organisée par jalons avec critères d'acceptation, couvrant les requêtes par indice de flux, l'analyse sans copie, le rapport ABI dynamique, l'évolution de la bibliothèque native et l'intégration continue. Les éléments non cochés n'ont pas été implémentés.",
   "text_link_roadmap": "Voir ROADMAP.md",
   "h3_release_history": "Historique Des Versions",
   "h5_for_more_release_history": "Pour plus d'historique des versions",
