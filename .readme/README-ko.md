@@ -393,7 +393,7 @@ app/src/main/res/raw-*/plugin_instruction.md
 
 ******
 
-- AutoJs6 MediaInfo 문서: https://docs.autojs6.com/#/mediainfo
+- AutoJs6 MediaInfo 문서: https://supermonster003.github.io/AutoJs6-Documentation/#/mediainfo
 - MediaInfo 공식 웹사이트: https://mediaarea.net/en/MediaInfo
 - MediaInfoLib 프로젝트: https://github.com/MediaArea/MediaInfoLib
 - MediaInfoLib Android 래퍼: https://github.com/olegazyx/MediaInfoLib-android

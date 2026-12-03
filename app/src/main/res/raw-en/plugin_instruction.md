@@ -50,4 +50,4 @@ When this plugin is not enabled or cannot parse the file, the button is unavaila
 
 A call throws when AutoJs6 cannot find a usable MediaInfo plugin, usually because this plugin is turned off in the Plugin Center or its version is not compatible with AutoJs6. A call also throws when the file does not exist.
 
-See [AutoJs6 documentation > MediaInfo](https://docs.autojs6.com/#/mediainfo) for all methods and fields, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo) for other information.
+See [AutoJs6 documentation > MediaInfo](https://supermonster003.github.io/AutoJs6-Documentation/#/mediainfo) for all methods and fields, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo) for other information.

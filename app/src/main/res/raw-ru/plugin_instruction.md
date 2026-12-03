@@ -50,4 +50,4 @@ const mediainfo = require("mediainfo");
 
 Вызов выбрасывает исключение, если AutoJs6 не находит подходящий плагин MediaInfo: обычно этот плагин выключен в Центре плагинов или его версия несовместима с AutoJs6. Исключение возникает и тогда, когда файла не существует.
 
-Все методы и поля описаны в [документации AutoJs6 > MediaInfo](https://docs.autojs6.com/#/mediainfo), другие сведения см. на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo).
+Все методы и поля описаны в [документации AutoJs6 > MediaInfo](https://supermonster003.github.io/AutoJs6-Documentation/#/mediainfo), другие сведения см. на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo).

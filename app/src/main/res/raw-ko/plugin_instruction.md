@@ -50,4 +50,4 @@ const mediainfo = require("mediainfo");
 
 AutoJs6 가 사용할 수 있는 MediaInfo 플러그인을 찾지 못하면 호출 시 예외가 발생합니다. 대개 이 플러그인이 플러그인 센터에서 꺼져 있거나 버전이 AutoJs6 와 호환되지 않는 경우입니다. 파일이 없을 때도 예외가 발생합니다.
 
-모든 메서드와 필드는 [AutoJs6 문서 > 미디어 정보](https://docs.autojs6.com/#/mediainfo) 를, 기타 정보는 [프로젝트 홈페이지](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo) 를 참고하세요.
+모든 메서드와 필드는 [AutoJs6 문서 > 미디어 정보](https://supermonster003.github.io/AutoJs6-Documentation/#/mediainfo) 를, 기타 정보는 [프로젝트 홈페이지](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo) 를 참고하세요.

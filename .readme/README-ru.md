@@ -393,7 +393,7 @@ app/src/main/res/raw-*/plugin_instruction.md
 
 ******
 
-- Документация AutoJs6 MediaInfo: https://docs.autojs6.com/#/mediainfo
+- Документация AutoJs6 MediaInfo: https://supermonster003.github.io/AutoJs6-Documentation/#/mediainfo
 - Официальный сайт MediaInfo: https://mediaarea.net/en/MediaInfo
 - Проект MediaInfoLib: https://github.com/MediaArea/MediaInfoLib
 - Обертка MediaInfoLib Android: https://github.com/olegazyx/MediaInfoLib-android

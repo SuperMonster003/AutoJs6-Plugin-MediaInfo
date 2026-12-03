@@ -50,4 +50,4 @@ Cuando este plugin no está activado o no puede analizar el archivo, el botón n
 
 Una llamada lanza una excepción cuando AutoJs6 no encuentra ningún plugin MediaInfo utilizable, normalmente porque este plugin está desactivado en el Centro de plugins o su versión no es compatible con AutoJs6. También lanza una excepción si el archivo no existe.
 
-Consulte [Documentación de AutoJs6 > MediaInfo](https://docs.autojs6.com/#/mediainfo) para todos los métodos y campos, y la [página del proyecto](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo) para más información.
+Consulte [Documentación de AutoJs6 > MediaInfo](https://supermonster003.github.io/AutoJs6-Documentation/#/mediainfo) para todos los métodos y campos, y la [página del proyecto](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo) para más información.

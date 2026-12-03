@@ -393,7 +393,7 @@ app/src/main/res/raw-*/plugin_instruction.md
 
 ******
 
-- AutoJs6 MediaInfo 文档: https://docs.autojs6.com/#/mediainfo
+- AutoJs6 MediaInfo 文档: https://supermonster003.github.io/AutoJs6-Documentation/#/mediainfo
 - MediaInfo 官方网站: https://mediaarea.net/en/MediaInfo
 - MediaInfoLib 项目: https://github.com/MediaArea/MediaInfoLib
 - MediaInfoLib Android 封装: https://github.com/olegazyx/MediaInfoLib-android

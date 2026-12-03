@@ -50,4 +50,4 @@ const mediainfo = require("mediainfo");
 
 AutoJs6 找不到可用的 MediaInfo 外掛時呼叫會拋出例外, 通常是本外掛在外掛中心被關閉, 或版本與 AutoJs6 不相容. 檔案不存在時同樣會拋出例外.
 
-完整的方法與欄位說明見 [AutoJs6 文件 > 媒體資訊](https://docs.autojs6.com/#/mediainfo), 其他資訊見 [專案主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo).
+完整的方法與欄位說明見 [AutoJs6 文件 > 媒體資訊](https://supermonster003.github.io/AutoJs6-Documentation/#/mediainfo), 其他資訊見 [專案主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo).

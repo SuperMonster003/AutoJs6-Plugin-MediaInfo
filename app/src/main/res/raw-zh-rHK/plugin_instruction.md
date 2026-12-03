@@ -50,4 +50,4 @@ const mediainfo = require("mediainfo");
 
 AutoJs6 找不到可用的 MediaInfo 插件時調用會拋出異常, 通常是本插件在插件中心被關閉, 或版本與 AutoJs6 不兼容. 檔案不存在時同樣會拋出異常.
 
-完整的方法與欄位說明見 [AutoJs6 文檔 > 媒體資訊](https://docs.autojs6.com/#/mediainfo), 其他資訊見 [項目主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo).
+完整的方法與欄位說明見 [AutoJs6 文檔 > 媒體資訊](https://supermonster003.github.io/AutoJs6-Documentation/#/mediainfo), 其他資訊見 [項目主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo).

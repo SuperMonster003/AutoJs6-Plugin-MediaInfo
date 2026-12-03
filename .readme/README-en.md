@@ -393,7 +393,7 @@ Project code is licensed under the [Mozilla Public License 2.0](https://github.c
 
 ******
 
-- AutoJs6 MediaInfo documentation: https://docs.autojs6.com/#/mediainfo
+- AutoJs6 MediaInfo documentation: https://supermonster003.github.io/AutoJs6-Documentation/#/mediainfo
 - MediaInfo official website: https://mediaarea.net/en/MediaInfo
 - MediaInfoLib project: https://github.com/MediaArea/MediaInfoLib
 - MediaInfoLib Android wrapper: https://github.com/olegazyx/MediaInfoLib-android

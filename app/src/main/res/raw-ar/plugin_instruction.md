@@ -50,4 +50,4 @@ const mediainfo = require("mediainfo");
 
 يرمي الاستدعاء استثناء عندما لا يجد AutoJs6 مكون MediaInfo صالحا للاستخدام, وغالبا يكون هذا المكون معطلا في مركز الإضافات أو يكون إصداره غير متوافق مع AutoJs6. ويرمي استثناء أيضا عندما لا يكون الملف موجودا.
 
-راجع [وثائق AutoJs6 > MediaInfo](https://docs.autojs6.com/#/mediainfo) لجميع الدوال والحقول, و [صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo) لمعلومات أخرى.
+راجع [وثائق AutoJs6 > MediaInfo](https://supermonster003.github.io/AutoJs6-Documentation/#/mediainfo) لجميع الدوال والحقول, و [صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo) لمعلومات أخرى.

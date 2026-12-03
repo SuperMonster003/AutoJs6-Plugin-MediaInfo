@@ -50,4 +50,4 @@ Lorsque ce plugin n'est pas activé ou ne peut pas analyser le fichier, le bouto
 
 Un appel lève une exception lorsque AutoJs6 ne trouve aucun plugin MediaInfo utilisable, le plus souvent parce que ce plugin est désactivé dans le Centre des plugins ou que sa version n'est pas compatible avec AutoJs6. Un fichier inexistant lève aussi une exception.
 
-Toutes les méthodes et tous les champs sont décrits dans [Documentation AutoJs6 > MediaInfo](https://docs.autojs6.com/#/mediainfo); les autres informations se trouvent sur la [page du projet](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo).
+Toutes les méthodes et tous les champs sont décrits dans [Documentation AutoJs6 > MediaInfo](https://supermonster003.github.io/AutoJs6-Documentation/#/mediainfo); les autres informations se trouvent sur la [page du projet](https://github.com/SuperMonster003/AutoJs6-Plugin-MediaInfo).
