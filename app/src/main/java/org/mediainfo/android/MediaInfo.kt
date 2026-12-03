@@ -250,6 +250,22 @@ class MediaInfo {
             "GOP, Open/Closed of 1st frame" to "GOP, O/C of 1st frame",
         )
 
+        /**
+         * The only failure text of the native string entry points, `kOpenError` in
+         * `native/bridge/mediainfo_jni.cpp`. The bridge parses a file only after `open(2)` of the path
+         * succeeds and returns this text when it fails (a pending Java exception returns `null` instead).
+         * It reports no status code, so callers tell "could not open" from a result with [isOpenFailure].
+         */
+        internal const val OPEN_FAILURE_TEXT = "Error opening file..."
+
+        /**
+         * Returns whether [result] of [getMI], [getMIJson] or [get] means that the native layer could not
+         * open the file. A report has several lines and native JSON starts with `{`, so neither can equal
+         * the text. A single [get] value equal to it would only make the caller read a private copy, whose
+         * result is used as it is.
+         */
+        internal fun isOpenFailure(result: String?): Boolean = result == OPEN_FAILURE_TEXT
+
     }
 
 }

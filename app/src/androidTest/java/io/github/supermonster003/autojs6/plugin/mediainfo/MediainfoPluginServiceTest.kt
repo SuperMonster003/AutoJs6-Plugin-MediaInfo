@@ -4,10 +4,14 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.IBinder
 import android.os.ParcelFileDescriptor
+import android.system.ErrnoException
+import android.system.Os
+import android.system.OsConstants
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.autojs.plugin.common.api.PluginCapabilityKeys
@@ -24,6 +28,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
@@ -349,6 +354,75 @@ class MediainfoPluginServiceTest {
     }
 
     @Test
+    fun descriptorThatCannotBeReopenedFallsBackToPrivateCopy() {
+        val resolver = context.contentResolver
+        val uri = Uri.parse("content://$FOREIGN_FILE_AUTHORITY/$FOREIGN_FILE_NAME")
+        requireNotNull(resolver.openOutputStream(uri, "wt")) { "The foreign file provider is unavailable" }
+            .use { it.write(createWaveBytes()) }
+        try {
+            // Like a file in the host's private directory: the descriptor is readable and passes the
+            // direct-source checks, but its /proc/self/fd path cannot be opened by this process.
+            withForeignDescriptor(uri) { descriptor ->
+                val source = MediaInputAccess.directSource(descriptor, FOREIGN_FILE_NAME)
+                assumeTrue("This device does not offer the foreign descriptor as a direct source", source != null)
+                val reopenError = runCatching {
+                    Os.close(Os.open(requireNotNull(source).path, OsConstants.O_RDONLY, 0))
+                }.exceptionOrNull()
+                assumeTrue(
+                    "This device lets the plugin reopen another app's private file: $reopenError",
+                    reopenError is ErrnoException,
+                )
+            }
+
+            val temporaryFilesBefore = mediaTempFileNames()
+            withBoundPlugin { plugin ->
+                repeat(2) {
+                    val inform = withForeignDescriptor(uri) { plugin.inform(it, FOREIGN_FILE_NAME) }
+                    assertTrue("Unreadable direct source was not parsed from a private copy: $inform", inform.contains("Audio"))
+                    assertTrue("Report lost the caller's file name: $inform", inform.contains(" : $FOREIGN_FILE_NAME\r\n"))
+                    assertFalse("Report exposed a temporary path: $inform", inform.contains(MediaInputAccess.TEMP_FILE_PREFIX))
+
+                    assertEquals("8000", withForeignDescriptor(uri) { plugin.get(it, FOREIGN_FILE_NAME, "audio", 0, "SamplingRate") })
+                    assertEquals("Wave", withForeignDescriptor(uri) { plugin.get(it, FOREIGN_FILE_NAME, "general", 0, "Format") })
+                    assertEquals(
+                        "Hz",
+                        withForeignDescriptor(uri) {
+                            plugin.getDetail(it, FOREIGN_FILE_NAME, "audio", 0, "SamplingRate", "MEASURE")
+                        }.trim(),
+                    )
+                    assertEquals(1, withForeignDescriptor(uri) { plugin.countGet(it, FOREIGN_FILE_NAME, "audio") })
+
+                    val options = Bundle().apply {
+                        putBoolean(MediainfoOptionKeys.INCLUDE_INFORM, true)
+                        putBoolean(MediainfoOptionKeys.INCLUDE_SECTIONS, true)
+                    }
+                    val v1Snapshot = withForeignDescriptor(uri) { JSONObject(plugin.snapshot(it, FOREIGN_FILE_NAME, options)) }
+                    assertTrue("snapshot-v1 has no Audio report", v1Snapshot.getString("inform").contains("Audio"))
+                    assertTrue(
+                        "snapshot-v1 audio format is not PCM",
+                        v1Snapshot.getJSONObject("sections").getJSONArray("audio").getJSONObject(0)
+                            .getString("format").contains("PCM", ignoreCase = true),
+                    )
+
+                    val v2Options = Bundle(options).apply {
+                        putString(MediainfoOptionKeys.SCHEMA, MediainfoSnapshotSchemas.V2)
+                    }
+                    val v2Snapshot = withForeignDescriptor(uri) { JSONObject(plugin.snapshot(it, FOREIGN_FILE_NAME, v2Options)) }
+                    assertTrue("snapshot-v2 has no Audio report", v2Snapshot.getString("inform").contains("Audio"))
+                    assertTrue(
+                        "snapshot-v2 audio format is not PCM",
+                        v2Snapshot.getJSONObject("tracks").getJSONArray("audio").getJSONObject(0)
+                            .getJSONObject("fields").getString("Format").contains("PCM", ignoreCase = true),
+                    )
+                }
+            }
+            assertEquals(temporaryFilesBefore, mediaTempFileNames())
+        } finally {
+            resolver.delete(uri, null, null)
+        }
+    }
+
+    @Test
     fun invalidStreamKindClosesTheServiceOwnedDescriptor() {
         withBoundPlugin { plugin ->
             val mediaFile = createWaveFile()
@@ -551,8 +625,15 @@ class MediainfoPluginServiceTest {
     private fun <T> withMediaDescriptor(file: File, block: (ParcelFileDescriptor) -> T): T =
         ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use(block)
 
+    private fun <T> withForeignDescriptor(uri: Uri, block: (ParcelFileDescriptor) -> T): T =
+        requireNotNull(context.contentResolver.openFileDescriptor(uri, "r")) { "No descriptor for $uri" }.use(block)
+
     private companion object {
         const val ACTION_MEDIAINFO = "org.autojs.plugin.MEDIAINFO"
         const val CATEGORY_MEDIAINFO = "mediainfo"
+
+        /** Provider of the test APK, see ForeignPrivateFileProvider and app/src/androidTest/AndroidManifest.xml. */
+        const val FOREIGN_FILE_AUTHORITY = "io.github.supermonster003.autojs6.plugin.mediainfo.test.foreign"
+        const val FOREIGN_FILE_NAME = "foreign-private.wav"
     }
 }

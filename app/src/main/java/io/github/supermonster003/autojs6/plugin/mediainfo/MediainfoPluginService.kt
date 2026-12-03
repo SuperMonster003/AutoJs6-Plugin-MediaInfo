@@ -124,7 +124,9 @@ class MediainfoPluginService : Service() {
                         val validationReport = if (
                             source.kind == MediaInputKind.DIRECT_DESCRIPTOR && value.isEmpty() && cachedInform == null
                         ) {
-                            MediainfoReportIdentity.inform(mediaInfo.getMI(source.path), source.sourceName)
+                            mediaInfo.getMI(source.path)
+                                .takeUnless { source.openFailed(it) }
+                                ?.let { MediainfoReportIdentity.inform(it, source.sourceName) }
                         } else {
                             null
                         }
@@ -133,10 +135,12 @@ class MediainfoPluginService : Service() {
                     nativeResult.validationReport?.takeIf { it.isNotBlank() }?.let { report ->
                         resultCache.putInform(source.cacheIdentity, report)
                     }
-                    val parsed = source.kind != MediaInputKind.DIRECT_DESCRIPTOR ||
-                        nativeResult.value.isNotEmpty() ||
-                        cachedInform != null ||
-                        nativeResult.validationReport?.isNotBlank() == true
+                    val parsed = !source.openFailed(nativeResult.value) && (
+                        source.kind != MediaInputKind.DIRECT_DESCRIPTOR ||
+                            nativeResult.value.isNotEmpty() ||
+                            cachedInform != null ||
+                            nativeResult.validationReport?.isNotBlank() == true
+                        )
                     if (!parsed) {
                         MediaParseAttempt("", false)
                     } else {
@@ -244,7 +248,7 @@ class MediainfoPluginService : Service() {
         call: MediaInfoCallGuard,
     ): MediaParseAttempt<String> {
         val nativeJson = call.withMediaInfo { it.getMIJson(source.path).orEmpty() }
-        if (nativeJson.isBlank()) return MediaParseAttempt("", false)
+        if (nativeJson.isBlank() || source.openFailed(nativeJson)) return MediaParseAttempt("", false)
 
         val inform = if (options.includeInform) getOrParseInform(source, call) else ""
         val snapshot = MediaInfoSnapshotV2.build(
@@ -259,13 +263,24 @@ class MediainfoPluginService : Service() {
         return MediaParseAttempt(snapshot, true)
     }
 
+    /** Returns an empty report, which callers treat as not parsed, when [openFailed] applies to the native result. */
     private fun getOrParseInform(source: MediaInputSource, call: MediaInfoCallGuard): String =
         resultCache.getInform(source.cacheIdentity)
             ?: call.withMediaInfo {
-                MediainfoReportIdentity.inform(it.getMI(source.path), source.sourceName)
+                val report = it.getMI(source.path)
+                if (source.openFailed(report)) "" else MediainfoReportIdentity.inform(report, source.sourceName)
             }.also { report ->
                 if (report.isNotBlank()) resultCache.putInform(source.cacheIdentity, report)
             }
+
+    /**
+     * Whether the native layer could not open the `/proc/self/fd` path of a direct descriptor. A descriptor of
+     * a file in another app's private directory, such as `files` or `cache` of AutoJs6, can be read but not
+     * opened again by this app (SELinux denies it), so such a result counts as not parsed and the caller
+     * falls back to a private copy. Results of a private copy are used as they are.
+     */
+    private fun MediaInputSource.openFailed(nativeResult: String?): Boolean =
+        kind == MediaInputKind.DIRECT_DESCRIPTOR && MediaInfo.isOpenFailure(nativeResult)
 
     private fun <T> withCallTimeout(block: (MediaInfoCallGuard) -> T): T {
         val call = MediaInfoCallGuard()
