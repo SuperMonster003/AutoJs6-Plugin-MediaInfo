@@ -298,7 +298,7 @@ Las capacidades planificadas del plugin y su estado de finalización se mantiene
 
 #### v2.1.5
 
-_2026/12/03_
+_2026/12/04_
 
 - `Corrección` Un script que leía un archivo de un directorio privado de AutoJs6 (como files o cache) obtenía "Error opening file..." en lugar de la información multimedia
 - `Mejora` Se reescribieron las instrucciones del Centro de plugins en cuatro partes: primeros pasos, uso en scripts, requisitos y preguntas frecuentes

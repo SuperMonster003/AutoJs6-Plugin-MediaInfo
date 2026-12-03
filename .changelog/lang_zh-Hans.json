@@ -6,7 +6,7 @@
   "changelog_label_dependency": "依赖",
   "$data": {
     "v2.1.5": {
-      "released_date": "2026/12/03",
+      "released_date": "2026/12/04",
       "fix": [
         "脚本读取 AutoJs6 私有目录 (如 files 或 cache 目录) 中的文件时得到 \"Error opening file...\", 无法获取媒体信息的问题"
       ],

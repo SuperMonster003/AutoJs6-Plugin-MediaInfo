@@ -6,7 +6,7 @@
   "changelog_label_dependency": "依存関係",
   "$data": {
     "v2.1.5": {
-      "released_date": "2026/12/03",
+      "released_date": "2026/12/04",
       "fix": [
         "スクリプトで AutoJs6 のプライベートディレクトリ (files や cache ディレクトリなど) にあるファイルを読み込むと \"Error opening file...\" が返され, メディア情報を取得できない問題"
       ],

@@ -6,7 +6,7 @@
 
 # v2.1.5
 
-###### 2026/12/03
+###### 2026/12/04
 
 * `Fix` Issue where scripts got "Error opening file..." instead of media information when reading files in private directories of AutoJs6 (such as the files or cache directory)
 * `Improvement` Rewrote the instructions shown in Plugin Center in four parts: getting started, using it in scripts, requirements and FAQ

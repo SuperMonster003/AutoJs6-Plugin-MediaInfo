@@ -6,7 +6,7 @@
   "changelog_label_dependency": "Dependency",
   "$data": {
     "v2.1.5": {
-      "released_date": "2026/12/03",
+      "released_date": "2026/12/04",
       "fix": [
         "Issue where scripts got \"Error opening file...\" instead of media information when reading files in private directories of AutoJs6 (such as the files or cache directory)"
       ],

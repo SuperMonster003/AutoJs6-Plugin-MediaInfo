@@ -298,7 +298,7 @@ The plugin's planned capabilities and their completion status are maintained as 
 
 #### v2.1.5
 
-_2026/12/03_
+_2026/12/04_
 
 - `Fix` Issue where scripts got "Error opening file..." instead of media information when reading files in private directories of AutoJs6 (such as the files or cache directory)
 - `Improvement` Rewrote the instructions shown in Plugin Center in four parts: getting started, using it in scripts, requirements and FAQ

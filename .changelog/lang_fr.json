@@ -6,7 +6,7 @@
   "changelog_label_dependency": "Dépendance",
   "$data": {
     "v2.1.5": {
-      "released_date": "2026/12/03",
+      "released_date": "2026/12/04",
       "fix": [
         "Un script lisant un fichier d'un répertoire privé d'AutoJs6 (comme files ou cache) obtenait \"Error opening file...\" au lieu des informations multimédias"
       ],

@@ -6,7 +6,7 @@
   "changelog_label_dependency": "의존성",
   "$data": {
     "v2.1.5": {
-      "released_date": "2026/12/03",
+      "released_date": "2026/12/04",
       "fix": [
         "스크립트에서 AutoJs6 비공개 디렉터리 (files 또는 cache 디렉터리 등)의 파일을 읽으면 \"Error opening file...\"이 반환되어 미디어 정보를 가져올 수 없던 문제 해결"
       ],

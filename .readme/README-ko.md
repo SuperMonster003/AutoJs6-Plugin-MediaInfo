@@ -298,7 +298,7 @@ snapshot schema: autojs6-plugin-mediainfo-snapshot-v1
 
 #### v2.1.5
 
-_2026/12/03_
+_2026/12/04_
 
 - `수정` 스크립트에서 AutoJs6 비공개 디렉터리 (files 또는 cache 디렉터리 등)의 파일을 읽으면 "Error opening file..."이 반환되어 미디어 정보를 가져올 수 없던 문제 해결
 - `개선` 플러그인 센터의 사용 설명을 시작하기, 스크립트에서 사용하기, 요구 사항, 자주 묻는 질문의 네 부분으로 다시 작성함

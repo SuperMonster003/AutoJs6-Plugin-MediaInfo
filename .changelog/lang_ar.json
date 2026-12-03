@@ -6,7 +6,7 @@
   "changelog_label_dependency": "اعتماد",
   "$data": {
     "v2.1.5": {
-      "released_date": "2026/12/03",
+      "released_date": "2026/12/04",
       "fix": [
         "كان السكربت يحصل على \"Error opening file...\" بدلا من معلومات الوسائط عند قراءة ملف في مجلد خاص بـ AutoJs6 (مثل مجلد files أو cache)"
       ],
